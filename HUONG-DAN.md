@@ -12,6 +12,7 @@ App ôn tập cho học sinh. Phụ huynh cài một lần trên điện thoại
 | `icons/` | Biểu tượng app | Không |
 | `lessons/index.json` | **Danh sách bài** hiện trong app | Có, mỗi khi thêm bài |
 | `lessons/tieng-anh-1-hk1.json` | Đề cương cuối kì I – Tiếng Anh 1 | Khi cần sửa đề |
+| `lessons/the-duc-lop-1.json` | Bài thể dục tập theo video | Khi đổi video |
 | `lessons/_mau-de.json` | File mẫu để sao chép khi soạn đề mới | Không hiện trong app |
 | `HUONG-DAN.md` | Hướng dẫn này | — |
 
@@ -175,6 +176,32 @@ Thêm được vào mọi câu:
 - `"ask"`: dòng hướng dẫn tiếng Việt ở trên câu hỏi.
 - `"pic"`: tranh to ở trên câu hỏi.
 - `"say"`: câu hoặc từ app tự đọc khi mở câu hỏi.
+
+### Bài xem video và tập theo
+
+Thêm phần `videos` vào file đề (có thể là file chỉ có video, như `the-duc-lop-1.json`). App sẽ có thêm mục **"Xem và tập"**:
+
+```json
+"videos": [
+  {
+    "title": "Bài thể dục 7 động tác",
+    "sub": "Xem cả bài và tập theo",
+    "icon": "🤸",
+    "url": "https://www.youtube.com/watch?v=XXXXXXXXXXX",
+    "link": "https://www.youtube.com/watch?v=XXXXXXXXXXX",
+    "ratio": "16:9",
+    "tips": ["Đứng thẳng, cách bạn một sải tay.", "Thở đều."]
+  }
+]
+```
+
+- `url` nhận được: link **YouTube** (kể cả Shorts), link **Facebook**, link **Google Drive** (file chia sẻ "Bất kỳ ai có đường liên kết"), hoặc tên file `.mp4` đã tải vào thư mục `lessons` (mỗi file dưới 25 MB).
+- `ratio`: `"16:9"` cho video ngang, `"9:16"` cho video dọc (Reels, Shorts).
+- `link`: hiện dòng "Mở video ở trang gốc" để dùng khi video không phát được trong app.
+- Bé bấm **"Con đã tập xong"** để nhận 3 sao.
+- Muốn tách thành từng động tác: thêm một mục cho mỗi động tác, mỗi mục một video riêng. Với YouTube có thể dùng một video và thêm `?t=` hoặc `&t=` vào link để bắt đầu ở giây cụ thể.
+
+**Video Facebook** chỉ phát được nếu bài đăng để **Công khai** và chủ video cho phép nhúng. Một số mạng trường học hoặc công ty chặn Facebook nên video sẽ không hiện. Vì vậy **YouTube (chế độ Không công khai)** là lựa chọn chắc chắn nhất. Chỉ dùng video bạn tự quay, tự làm, hoặc được chủ video cho phép.
 
 ### Kiểm tra file trước khi tải lên
 File đề phải đúng định dạng JSON. Chỉ thiếu một dấu phẩy hay ngoặc là app báo "Chưa mở được bài này". Cách kiểm tra: dán toàn bộ nội dung file vào https://jsonlint.com rồi bấm **Validate JSON**.

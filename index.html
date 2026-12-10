@@ -171,6 +171,16 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .res .rs svg:nth-child(3){animation-delay:.3s}
 .res p{margin:0;color:var(--soft);font-size:18px}
 .res .big{margin:8px 0 0;width:100%}
+.vw{margin:14px 16px 0;display:flex;flex-direction:column;gap:12px}
+.vbox{position:relative;margin:0 auto;border-radius:22px;overflow:hidden;background:#000;border:3px solid var(--line)}
+.vbox iframe,.vbox video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vbox.empty{display:grid;place-items:center;background:var(--card);color:var(--soft)}
+.vs{margin:0;color:var(--soft);font-size:15px;text-align:center}
+.vs a{color:var(--blue)}
+.tips{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 16px}
+.tips b{font:800 19px "Baloo 2",sans-serif}
+.tips ul{margin:4px 0 0;padding-left:20px}
+.arr:disabled{opacity:.35}
 .msg{margin:40px 16px;text-align:center;color:var(--soft)}
 .msg .em{font-size:72px;display:block;margin-bottom:10px}
 .foot{margin:6px 16px 24px;color:var(--soft);font-size:13px;text-align:center}
@@ -249,9 +259,9 @@ const fetchJSON=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
 async function loadIndex(){try{IDX=await fetchJSON(BASE+'index.json');IDXERR=''}catch(e){IDXERR='Không tải được danh sách bài. Hãy kiểm tra mạng rồi mở lại app.'}render()}
 async function openLesson(m){
   app.innerHTML=`<p class="msg"><span class="em">📖</span>Đang mở ${esc(m.title)}...</p>`;
-  try{const d=await fetchJSON(BASE+m.file);L=Object.assign({units:[],exercises:[]},d,{id:m.id||d.id,meta:m});LP=d.pics||{};pickV();
-    ST.max=ST.max||{};ST.max[L.id]=(L.units.length+L.exercises.length)*3;if(!ST.seen.includes(L.id))ST.seen.push(L.id);save();
-    go({v:'lesson',tab:L.units.length?'learn':'prac'})}
+  try{const d=await fetchJSON(BASE+m.file);L=Object.assign({units:[],exercises:[],videos:[]},d,{id:m.id||d.id,meta:m});LP=d.pics||{};pickV();
+    ST.max=ST.max||{};ST.max[L.id]=(L.units.length+L.exercises.length+L.videos.length)*3;if(!ST.seen.includes(L.id))ST.seen.push(L.id);save();
+    go({v:'lesson',tab:tabs()[0]})}
   catch(e){app.innerHTML=`<p class="msg"><span class="em">😕</span>Chưa mở được bài này. Hãy kiểm tra mạng rồi thử lại.</p><button class="big blue" data-act="back">Quay lại</button>`}
 }
 
@@ -281,11 +291,28 @@ function vList(){
 }
 const XS=[.26,.72,.3,.7];
 let ro=null;
+const TABN={learn:'Học bài',prac:'Luyện đề',video:'Xem và tập'};
+const tabs=()=>[L.units.length&&'learn',L.exercises.length&&'prac',L.videos.length&&'video'].filter(Boolean);
+const emb=(url,ratio)=>{const u=String(url||'').trim();const ar=/^\d+[:\/]\d+$/.test(ratio||'')?ratio.replace(':','/'):'16/9';let m,src='';
+  if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/)){const t=u.match(/[?&](?:t|start)=(?:(\d+)m)?(\d+)s?/);src=`https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&playsinline=1&modestbranding=1${t?'&start='+((+t[1]||0)*60+(+t[2])):''}`}
+  else if(/^https?:\/\/([a-z0-9-]+\.)*(facebook\.com|fb\.watch)\//i.test(u))src=`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false&width=560`;
+  else if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))src=`https://drive.google.com/file/d/${m[1]}/preview`;
+  if(src)return `<div class="vbox" style="aspect-ratio:${ar};width:min(100%,calc(70vh*${ar}))"><iframe src="${esc(src)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen title="Video"></iframe></div>`;
+  if(u)return `<div class="vbox" style="aspect-ratio:${ar};width:min(100%,calc(70vh*${ar}))"><video src="${esc(/^(https?:|\/)/.test(u)?u:BASE+u)}" controls playsinline preload="metadata"></video></div>`;
+  return `<div class="vbox empty" style="aspect-ratio:${ar};width:min(100%,calc(70vh*${ar}))"><span>Chưa có video</span></div>`};
+function vVideo(){
+  const i=S.i,v=L.videos[i],id=L.id;if(!v){S={v:'lesson',tab:'video'};return render()}
+  const done=(ST.stars[id+'/v'+i]||0)>=3,n=L.videos.length;
+  app.innerHTML=top(true,`<div class="brand"><b>${esc(v.title||'Video '+(i+1))}</b><small>${esc(L.title)}</small></div>`,lsum(id))+`<div class="vw">${emb(v.url,v.ratio)}${v.sub?`<p class="vs">${esc(v.sub)}</p>`:''}${(v.tips||[]).length?`<div class="tips"><b>Nhớ nhé</b><ul>${v.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}${v.link?`<p class="vs"><a href="${esc(v.link)}" target="_blank" rel="noopener">Không xem được? Mở video ở trang gốc</a></p>`:''}</div><button class="big ${done?'ghost':''}" data-act="vdone">${done?'Con đã tập bài này ⭐⭐⭐':'Con đã tập xong'}</button>${n>1?`<div class="nav" style="margin-bottom:28px"><button class="arr" data-act="vnav" data-d="-1" aria-label="Video trước" ${i?'':'disabled'}>${ico('back')}</button><span class="cnt">${i+1}/${n}</span><button class="arr nx" data-act="vnav" data-d="1" aria-label="Video sau" ${i<n-1?'':'disabled'}>${ico('back')}</button></div>`:''}`;
+}
 function vLesson(){
+  const T=tabs();if(!T.includes(S.tab))S.tab=T[0];
   const id=L.id,learn=S.tab==='learn',U=L.units,E=L.exercises;
   let h=top(true,`<div class="brand"><b>${esc(L.title)}</b><small>${esc(L.sub||'')}</small></div>`,lsum(id));
-  if(U.length&&E.length)h+=`<div class="seg"><button class="${learn?'on':''}" data-act="tab" data-v="learn">Học bài</button><button class="${learn?'':'on'}" data-act="tab" data-v="prac">Luyện đề</button></div>`;
-  if(learn){
+  if(T.length>1)h+=`<div class="seg" style="grid-template-columns:repeat(${T.length},minmax(0,1fr))">${T.map(t=>`<button class="${S.tab===t?'on':''}" data-act="tab" data-v="${t}">${TABN[t]}</button>`).join('')}</div>`;
+  if(S.tab==='video'){
+    h+=`<p class="hint">Chọn một video, xem và tập theo. Tập xong bấm "Con đã tập xong" để nhận sao.</p><div class="les">`+L.videos.map((v,i)=>`<button class="lc" data-act="video" data-i="${i}" style="--c:${COL[(i+3)%8]}"><span class="ic"><span class="em">${esc(v.icon||'▶️')}</span></span><span style="flex:1"><b>${esc(v.title||'Video '+(i+1))}</b><small>${esc(v.sub||'')}</small>${stars(ST.stars[id+'/v'+i]||0)}</span></button>`).join('')+`</div>`;
+  }else if(learn){
     h+=`<p class="hint">Chạm vào từng trạm để học từ mới, rồi chơi để nhận sao.</p><div class="map" id="map" style="height:${U.length*118+30}px"><svg id="road"></svg>`+U.map((u,i)=>{const x=XS[i%4];return `<button class="node ${x>.5?'l':''}" data-act="unit" data-i="${i}" style="left:${x*100}%;top:${i*118+16}px;--c:${COL[i%8]}"><span class="dot">${esc(u.letter||i+1)}</span><span class="nt"><b>${esc(u.name||'Unit '+(i+1))}</b><span>${esc(u.vn||u.title||'')}</span>${stars(ST.stars[id+'/u'+i]||0)}</span></button>`}).join('')+`</div>`;
   }else{
     const b=ST.best[id];
@@ -371,7 +398,7 @@ function vRes(){
 }
 function render(){
   if(S.v!=='quiz')fbx.innerHTML='';
-  if(S.v==='list')vList();else if(!L){S={v:'list'};vList()}else if(S.v==='lesson')vLesson();else if(S.v==='unit')vUnit();else if(S.v==='quiz'&&Q)vQuiz();else if(S.v==='res'&&Q)vRes();else{S={v:'lesson',tab:'prac'};vLesson()}
+  if(S.v==='list')vList();else if(!L){S={v:'list'};vList()}else if(S.v==='lesson')vLesson();else if(S.v==='unit')vUnit();else if(S.v==='video')vVideo();else if(S.v==='quiz'&&Q)vQuiz();else if(S.v==='res'&&Q)vRes();else{S={v:'lesson',tab:'prac'};vLesson()}
 }
 
 document.addEventListener('click',ev=>{
@@ -387,6 +414,9 @@ document.addEventListener('click',ev=>{
   if(a==='tolesson'){back();window.scrollTo(0,0);return}
   if(a==='unit'){go({v:'unit',u:+b.dataset.i},S.v==='res');window.scrollTo(0,0);return}
   if(a==='prev'||a==='next'){goCard(a==='next'?1:-1);return}
+  if(a==='video'){go({v:'video',i:+b.dataset.i});window.scrollTo(0,0);return}
+  if(a==='vnav'){go({v:'video',i:S.i+ +b.dataset.d},true);window.scrollTo(0,0);return}
+  if(a==='vdone'){const k=L.id+'/v'+S.i;if((ST.stars[k]||0)<3){ST.stars[k]=3;save();sWin();burst()}render();return}
   if(a==='quiz'){startQuiz(b.dataset.id);window.scrollTo(0,0);return}
   if(!Q||S.v!=='quiz')return;const q=Q.qs[Q.i];
   if(a==='opt'){const j=+b.dataset.j;answer(j===q.a,j);return}
