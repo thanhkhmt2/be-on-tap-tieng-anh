@@ -8,6 +8,15 @@
       "icon": "🎒",
       "color": "#2f7cf6",
       "date": "2026-12-10"
+    },
+    {
+      "id": "the-duc-lop-1",
+      "file": "the-duc-lop-1.json",
+      "title": "Thể dục lớp 1 – Tập theo video",
+      "sub": "Bài thể dục 7 động tác",
+      "icon": "🤸",
+      "color": "#22b35e",
+      "date": "2026-12-10"
     }
   ]
 }
