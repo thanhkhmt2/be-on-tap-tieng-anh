@@ -1,0 +1,122 @@
+{
+  "id": "tieng-anh-1-hk1",
+  "title": "Tiếng Anh 1 – Ôn thi cuối kì I",
+  "sub": "Global Success · Unit 1–8",
+  "voice": "en-US",
+  "units": [
+    {"letter": "Bb", "title": "In the school playground", "vn": "Ở sân trường",
+     "words": [["ball", "quả bóng"], ["bike", "xe đạp"], ["Bill", "bạn Bill"], ["book", "quyển sách"]],
+     "pattern": "Hi, I'm ... . / Bye, ... .", "patternVn": "Xin chào, mình là... / Tạm biệt...",
+     "examples": ["Hi, I'm Bill.", "Bye, Bill."]},
+    {"letter": "Cc", "title": "In the dining room", "vn": "Trong phòng ăn",
+     "words": [["cake", "bánh ngọt"], ["car", "ô tô"], ["cat", "con mèo"], ["cup", "cái cốc"]],
+     "pattern": "I have a ... .", "patternVn": "Mình có một...", "examples": ["I have a cat."]},
+    {"letter": "Aa", "title": "At the street market", "vn": "Ở chợ phố",
+     "words": [["apple", "quả táo"], ["bag", "cái cặp"], ["can", "lon nước"], ["hat", "cái mũ"]],
+     "pattern": "This is my ... .", "patternVn": "Đây là ... của mình.", "examples": ["This is my bag."]},
+    {"letter": "Dd", "title": "In the bedroom", "vn": "Trong phòng ngủ",
+     "words": [["desk", "bàn học"], ["dog", "con chó"], ["door", "cửa ra vào"], ["duck", "con vịt"]],
+     "pattern": "This is a ... .", "patternVn": "Đây là một...", "examples": ["This is a dog."]},
+    {"letter": "Ii", "title": "At the fish and chip shop", "vn": "Ở cửa hàng cá và khoai tây chiên",
+     "words": [["chicken", "thịt gà"], ["chips", "khoai tây chiên"], ["fish", "con cá"], ["milk", "sữa"]],
+     "pattern": "I like ... .", "patternVn": "Mình thích...", "examples": ["I like fish."]},
+    {"letter": "Ee", "title": "In the classroom", "vn": "Trong lớp học",
+     "words": [["bell", "cái chuông"], ["pen", "bút mực"], ["pencil", "bút chì"], ["red", "màu đỏ"]],
+     "pattern": "It's a red ... .", "patternVn": "Đó là một chiếc ... màu đỏ.", "examples": ["It's a red pen."]},
+    {"letter": "Gg", "title": "In the garden", "vn": "Trong khu vườn",
+     "words": [["garden", "khu vườn"], ["gate", "cái cổng"], ["girl", "bé gái"], ["goat", "con dê"]],
+     "pattern": "There's a ... .", "patternVn": "Có một...", "examples": ["There's a goat."]},
+    {"letter": "Hh", "title": "In the park", "vn": "Trong công viên",
+     "words": [["hair", "tóc"], ["hand", "bàn tay"], ["head", "cái đầu"], ["horse", "con ngựa"]],
+     "pattern": "Touch your ... .", "patternVn": "Hãy chạm vào ... của bạn.", "examples": ["Touch your head."]}
+  ],
+  "exercises": [
+    {"title": "Nhìn tranh, chọn câu đúng", "en": "Look and tick", "questions": [
+      {"type": "choose", "ask": "Câu nào đúng với tranh?", "pic": "chicken", "options": ["I like fish.", "I like chicken."], "answer": 1},
+      {"type": "choose", "ask": "Câu nào đúng với tranh?", "pic": "girl", "options": ["There's a girl.", "There's a goat."], "answer": 0},
+      {"type": "choose", "ask": "Câu nào đúng với tranh?", "pic": "chips", "options": ["I like chips.", "I like milk."], "answer": 0},
+      {"type": "choose", "ask": "Câu nào đúng với tranh?", "pic": "hair", "options": ["Touch your hair.", "Touch your hand."], "answer": 0},
+      {"type": "choose", "ask": "Câu nào đúng với tranh?", "pic": "pencil", "options": ["It's a red pen.", "It's a red pencil."], "answer": 1},
+      {"type": "choose", "ask": "Câu nào đúng với tranh?", "pic": "gate", "options": ["There's a gate.", "There's a garden."], "answer": 0}
+    ]},
+    {"title": "Điền chữ cái còn thiếu", "en": "Write the missing letter", "questions": [
+      {"type": "letter", "word": "fish", "missing": 1},
+      {"type": "letter", "word": "pencil", "missing": 1},
+      {"type": "letter", "word": "garden", "missing": 0},
+      {"type": "letter", "word": "head", "missing": 0}
+    ]},
+    {"title": "Nhìn tranh, chọn từ đúng", "en": "Look and tick the word", "questions": [
+      {"type": "choose", "ask": "Đây là gì?", "pic": "girl", "options": ["girl", "hair"], "answer": 0},
+      {"type": "choose", "ask": "Đây là gì?", "pic": "chicken", "options": ["fish", "chicken"], "answer": 1},
+      {"type": "choose", "ask": "Đây là gì?", "pic": "goat", "options": ["dog", "goat"], "answer": 1},
+      {"type": "choose", "ask": "Đây là gì?", "pic": "pen", "options": ["pen", "bell"], "answer": 0},
+      {"type": "choose", "ask": "Đây là gì?", "pic": "head", "options": ["head", "hair"], "answer": 0},
+      {"type": "choose", "ask": "Đây là gì?", "pic": "pencil", "options": ["pen", "pencil"], "answer": 1}
+    ]},
+    {"title": "Nghe và chọn tranh", "en": "Number the picture", "shuffle": true,
+     "pool": ["bell", "chips", "horse", "girl", "goat", "fish", "hand", "pencil", "pen"],
+     "questions": [
+      {"type": "listen", "word": "bell"}, {"type": "listen", "word": "chips"}, {"type": "listen", "word": "horse"},
+      {"type": "listen", "word": "girl"}, {"type": "listen", "word": "goat"}, {"type": "listen", "word": "fish"},
+      {"type": "listen", "word": "hand"}, {"type": "listen", "word": "pencil"}, {"type": "listen", "word": "pen"}
+    ]},
+    {"title": "Tìm từ khác loại", "en": "Odd one out", "questions": [
+      {"type": "choose", "ask": "Từ nào khác loại?", "show": "both", "options": ["cat", "dog", "duck", "book"], "answer": 3, "why": "book là đồ vật, còn lại là con vật."},
+      {"type": "choose", "ask": "Từ nào khác loại?", "show": "both", "options": ["fish", "chips", "milk", "gate"], "answer": 3, "why": "gate là cái cổng, còn lại là đồ ăn, đồ uống."},
+      {"type": "choose", "ask": "Từ nào khác loại?", "show": "both", "options": ["pen", "pencil", "bell", "horse"], "answer": 3, "why": "horse là con vật, còn lại là đồ dùng."},
+      {"type": "choose", "ask": "Từ nào khác loại?", "show": "both", "options": ["hair", "hand", "head", "apple"], "answer": 3, "why": "apple là quả táo, còn lại là bộ phận cơ thể."},
+      {"type": "choose", "ask": "Từ nào khác loại?", "show": "both", "options": ["red", "girl", "goat", "bird"], "answer": 0, "why": "red là màu sắc, còn lại là người và con vật."},
+      {"type": "choose", "ask": "Từ nào khác loại?", "show": "both", "options": ["ball", "bike", "car", "cake"], "answer": 3, "why": "cake là đồ ăn, còn lại là đồ chơi, xe cộ."}
+    ]},
+    {"title": "Chọn từ đúng trong câu", "en": "Circle the correct word", "questions": [
+      {"type": "choose", "ask": "Chọn từ đúng để hoàn thành câu", "gap": "I ___ milk and fish.", "options": ["like", "touch"], "answer": 0},
+      {"type": "choose", "ask": "Chọn từ đúng để hoàn thành câu", "gap": "It's a ___ pen.", "options": ["red", "goat"], "answer": 0},
+      {"type": "choose", "ask": "Chọn từ đúng để hoàn thành câu", "gap": "There's a ___ at the gate.", "options": ["girl", "chips"], "answer": 0},
+      {"type": "choose", "ask": "Chọn từ đúng để hoàn thành câu", "gap": "Touch your ___.", "options": ["hand", "garden"], "answer": 0},
+      {"type": "choose", "ask": "Chọn từ đúng để hoàn thành câu", "gap": "This is my ___. I ride it in the park.", "options": ["bike", "chicken"], "answer": 0},
+      {"type": "choose", "ask": "Chọn từ đúng để hoàn thành câu", "gap": "I ___ a dog and a duck.", "options": ["have", "am"], "answer": 0}
+    ]},
+    {"title": "Sắp xếp thành câu", "en": "Reorder the words", "questions": [
+      {"type": "order", "answer": "I like chips."},
+      {"type": "order", "answer": "It's a red bell."},
+      {"type": "order", "answer": "There's a horse."},
+      {"type": "order", "answer": "Touch your head."},
+      {"type": "order", "answer": "This is my bag."},
+      {"type": "order", "answer": "I have a cup."}
+    ]},
+    {"title": "Đọc câu, chọn tranh", "en": "Read and circle the picture", "questions": [
+      {"type": "choose", "ask": "Đọc câu và chạm vào tranh đúng", "sentence": "I have a bag.", "show": "pic", "options": ["bag", "ruler"], "answer": 0},
+      {"type": "choose", "ask": "Đọc câu và chạm vào tranh đúng", "sentence": "This is my cake.", "show": "pic", "options": ["cup", "cake"], "answer": 1},
+      {"type": "choose", "ask": "Đọc câu và chạm vào tranh đúng", "sentence": "I like ducks.", "show": "pic", "options": ["pets", "ducks"], "answer": 1}
+    ]},
+    {"title": "Chọn đáp án A hoặc B", "en": "Choose A or B", "questions": [
+      {"type": "choose", "ask": "Chọn đáp án A hoặc B", "letters": true, "gap": "It is ___ apple.", "options": ["a", "an"], "answer": 1, "why": "Trước từ bắt đầu bằng a, e, i, o, u thì dùng \"an\"."},
+      {"type": "choose", "ask": "Chọn đáp án A hoặc B", "letters": true, "gap": "___, I'm Linda.", "options": ["Hi", "Goodbye"], "answer": 0, "why": "Gặp bạn và giới thiệu tên thì chào \"Hi\"."},
+      {"type": "choose", "ask": "Chọn đáp án A hoặc B", "letters": true, "gap": "He ___ a dog.", "options": ["have", "has"], "answer": 1, "why": "\"He\" đi với \"has\"."},
+      {"type": "choose", "ask": "Chọn đáp án A hoặc B", "letters": true, "gap": "I ___ orange juice.", "options": ["likes", "like"], "answer": 1, "why": "\"I\" đi với \"like\"."},
+      {"type": "choose", "ask": "Chọn đáp án A hoặc B", "letters": true, "gap": "This ___ my pencil.", "options": ["is", "are"], "answer": 0, "why": "\"This\" đi với \"is\"."}
+    ]},
+    {"title": "Nhìn tranh và nối", "en": "Look and match", "questions": [
+      {"type": "choose", "ask": "Tranh này là từ nào?", "pic": "garden", "options": ["Fish", "Cake", "Duck", "Bell", "Garden"], "answer": 4},
+      {"type": "choose", "ask": "Tranh này là từ nào?", "pic": "bell", "options": ["Fish", "Cake", "Duck", "Bell", "Garden"], "answer": 3},
+      {"type": "choose", "ask": "Tranh này là từ nào?", "pic": "fish", "options": ["Fish", "Cake", "Duck", "Bell", "Garden"], "answer": 0},
+      {"type": "choose", "ask": "Tranh này là từ nào?", "pic": "cake", "options": ["Fish", "Cake", "Duck", "Bell", "Garden"], "answer": 1},
+      {"type": "choose", "ask": "Tranh này là từ nào?", "pic": "duck", "options": ["Fish", "Cake", "Duck", "Bell", "Garden"], "answer": 2}
+    ]},
+    {"title": "Hoàn thành từ đúng", "en": "Complete the word", "questions": [
+      {"type": "letter", "word": "hair", "missing": 0},
+      {"type": "letter", "word": "pencil", "missing": 1},
+      {"type": "letter", "word": "chips", "missing": 2},
+      {"type": "letter", "word": "gate", "missing": 0},
+      {"type": "letter", "word": "book", "missing": 0},
+      {"type": "letter", "word": "door", "missing": 0}
+    ]},
+    {"title": "Nhìn và viết", "en": "Look and write", "questions": [
+      {"type": "letter", "word": "bag", "missing": 0},
+      {"type": "letter", "word": "car", "missing": 0},
+      {"type": "letter", "word": "milk", "missing": 1},
+      {"type": "letter", "word": "goat", "missing": 0},
+      {"type": "letter", "word": "pen", "missing": 0}
+    ]}
+  ]
+}

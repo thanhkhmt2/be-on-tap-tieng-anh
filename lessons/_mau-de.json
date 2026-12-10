@@ -1,0 +1,52 @@
+{
+  "id": "mau-de-dong-vat",
+  "title": "Chủ đề mẫu – Con vật",
+  "sub": "File mẫu để sao chép khi soạn đề mới",
+  "voice": "en-US",
+  "pics": {
+    "zebra": "🦓"
+  },
+  "units": [
+    {
+      "letter": "1",
+      "name": "Bài 1",
+      "title": "Animals",
+      "vn": "Các con vật",
+      "words": [["cat", "con mèo"], ["dog", "con chó"], ["fish", "con cá"], ["zebra", "ngựa vằn"]],
+      "pattern": "It's a ... .",
+      "patternVn": "Đó là một...",
+      "examples": ["It's a cat."]
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Nhìn tranh, chọn từ đúng",
+      "en": "Look and choose",
+      "questions": [
+        {"type": "choose", "ask": "Đây là gì?", "pic": "dog", "options": ["cat", "dog"], "answer": 1},
+        {"type": "choose", "ask": "Từ nào khác loại?", "show": "both", "options": ["cat", "dog", "fish", "book"], "answer": 3, "why": "book là đồ vật."},
+        {"type": "choose", "ask": "Chọn từ đúng để hoàn thành câu", "gap": "It's a ___.", "options": ["cat", "red"], "answer": 0},
+        {"type": "choose", "ask": "Đọc câu và chạm vào tranh đúng", "sentence": "It's a fish.", "show": "pic", "options": ["cat", "fish"], "answer": 1},
+        {"type": "choose", "ask": "Chọn đáp án A hoặc B", "letters": true, "gap": "It is ___ apple.", "options": ["a", "an"], "answer": 1}
+      ]
+    },
+    {
+      "title": "Nghe và chọn tranh",
+      "en": "Listen and choose",
+      "shuffle": true,
+      "pool": ["cat", "dog", "fish", "zebra"],
+      "questions": [
+        {"type": "listen", "word": "cat"},
+        {"type": "listen", "word": "zebra"}
+      ]
+    },
+    {
+      "title": "Điền chữ và xếp câu",
+      "en": "Letters and sentences",
+      "questions": [
+        {"type": "letter", "word": "dog", "missing": 1},
+        {"type": "order", "answer": "It's a zebra."}
+      ]
+    }
+  ]
+}
